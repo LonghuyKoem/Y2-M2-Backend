@@ -1,13 +1,11 @@
 spring:
   application:
-    name: rest_api
-
+    name: restapi
   datasource:
     url: jdbc:postgresql://localhost:5432/m2db
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
-
   jpa:
     hibernate:
       ddl-auto: update
@@ -15,6 +13,5 @@ spring:
     properties:
       hibernate:
         format_sql: true
-
 server:
-  port: 9000
+  port: 3000
