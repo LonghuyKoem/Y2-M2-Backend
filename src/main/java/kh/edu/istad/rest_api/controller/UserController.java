@@ -17,7 +17,6 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1/users")
 
-
 public class UserController {
     private final UserService userService;
 
@@ -25,11 +24,13 @@ public class UserController {
         this.userService = userService;
     }
     @GetMapping("/paging")
+
     public Page<UserResponse> getAllWithPaging(
             @RequestParam(required = false, defaultValue = "0") int pageNumber,
             @RequestParam(required = false, defaultValue = "25") int pageSize
-    ) {
+    ){
         return userService.getAllWithPaging(pageNumber, pageSize);
+
     }
     @GetMapping()
     public List<UserResponse> getAll(){
