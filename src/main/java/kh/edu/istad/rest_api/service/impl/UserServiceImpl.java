@@ -2,9 +2,9 @@
 package kh.edu.istad.rest_api.service.impl;
 
 import kh.edu.istad.rest_api.Mapper.UserMapper;
-import kh.edu.istad.rest_api.dto.CreateUserRequest;
 import kh.edu.istad.rest_api.dto.UserCreateRequest;
 import kh.edu.istad.rest_api.dto.UserResponse;
+import kh.edu.istad.rest_api.dto.UserUpdateRequest;
 import kh.edu.istad.rest_api.model.User;
 import kh.edu.istad.rest_api.repository.UserRepository;
 import kh.edu.istad.rest_api.service.UserService;
@@ -18,6 +18,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.UUID;
+
 
 @Service
 @RequiredArgsConstructor
@@ -54,6 +55,14 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse create(UserCreateRequest request) {
+
+        userRepository.findByUsername(request.username())
+                .ifPresent(user -> {
+                    throw new ResponseStatusException(
+                            HttpStatus.CONFLICT, "Username already exist! Try again Super man"
+                    );
+                });
+
         User user = userMapper.mapUserCreateRequestToUser(request);
         user.setIsActive(true);
 
@@ -65,6 +74,27 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void deleteById(UUID id) {
-        userRepository.deleteById(id);
+//        userRepository.deleteById(id);
+        User deleteUser = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User Not Found!"
+                ));
+        userRepository.delete(deleteUser);
+    }
+
+    @Override
+    public UserResponse updateById(UUID id, UserUpdateRequest update) {
+        User updateUser = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User Not found by ID"
+                ));
+        updateUser.setName(update.name());
+        updateUser.setIsActive(update.isActive());
+
+
+        User updatedUser = userRepository.save(updateUser);
+
+        return userMapper.mapUserToUserResponse(updatedUser);
+
     }
 }
