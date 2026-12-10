@@ -3,6 +3,7 @@ package kh.edu.istad.rest_api.service.impl;
 
 import kh.edu.istad.rest_api.Mapper.UserMapper;
 import kh.edu.istad.rest_api.dto.CreateUserRequest;
+import kh.edu.istad.rest_api.dto.UserCreateRequest;
 import kh.edu.istad.rest_api.dto.UserResponse;
 import kh.edu.istad.rest_api.model.User;
 import kh.edu.istad.rest_api.repository.UserRepository;
@@ -29,16 +30,15 @@ public class UserServiceImpl implements UserService {
     public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize) {
         Pageable pageable = PageRequest.of(pageNumber, pageSize);
         return userRepository.findAll(pageable)
-                .map(userMapper::mapUsertoUserResponse);
+                .map(userMapper::mapUserToUserResponse);
     }
-
 
 
     @Override
     public List<UserResponse> getAll() {
         return userRepository.findAll()
                 .stream()
-                .map(userMapper::mapUsertoUserResponse)
+                .map(userMapper::mapUserToUserResponse)
                 .toList();
     }
 
@@ -46,20 +46,22 @@ public class UserServiceImpl implements UserService {
     public UserResponse getById(UUID id) {
         return userRepository.
                 findById(id)
-                .map(userMapper::mapUsertoUserResponse)
-                .orElseThrow(()-> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,"User Not Found!"
+                .map(userMapper::mapUserToUserResponse)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User Not Found!"
                 ));
     }
 
     @Override
-    public User create(CreateUserRequest request) {
-        User user = new User();
-        user.setName(request.name());
-        user.setUsername(request.username());
-        user.setPassword(request.password());
-        return null;
+    public UserResponse create(UserCreateRequest request) {
+        User user = userMapper.mapUserCreateRequestToUser(request);
+        user.setIsActive(true);
+
+        User saveUser = userRepository.save(user);
+        return userMapper.mapUserToUserResponse(saveUser);
+//        return null;
     }
+
 
     @Override
     public void deleteById(UUID id) {

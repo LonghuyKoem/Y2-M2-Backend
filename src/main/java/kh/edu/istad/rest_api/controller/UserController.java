@@ -1,6 +1,7 @@
 package kh.edu.istad.rest_api.controller;
 
 import kh.edu.istad.rest_api.dto.CreateUserRequest;
+import kh.edu.istad.rest_api.dto.UserCreateRequest;
 import kh.edu.istad.rest_api.dto.UserResponse;
 import kh.edu.istad.rest_api.model.User;
 
@@ -23,33 +24,35 @@ public class UserController {
     public UserController(UserService userService) {
         this.userService = userService;
     }
+
     @GetMapping("/paging")
 
     public Page<UserResponse> getAllWithPaging(
             @RequestParam(required = false, defaultValue = "0") int pageNumber,
             @RequestParam(required = false, defaultValue = "25") int pageSize
-    ){
+    ) {
         return userService.getAllWithPaging(pageNumber, pageSize);
 
     }
+
     @GetMapping()
-    public List<UserResponse> getAll(){
+    public List<UserResponse> getAll() {
         return userService.getAll();
     }
 
     @GetMapping("/{id}")
-    public UserResponse getUserById(@PathVariable UUID id){
+    public UserResponse getUserById(@PathVariable UUID id) {
         return userService.getById(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public User createUser(@RequestBody CreateUserRequest request){
+    public UserResponse create(@RequestBody UserCreateRequest request) {
         return userService.create(request);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteUserById(@PathVariable UUID id){
+    public void deleteUserById(@PathVariable UUID id) {
         userService.deleteById(id);
     }
 
