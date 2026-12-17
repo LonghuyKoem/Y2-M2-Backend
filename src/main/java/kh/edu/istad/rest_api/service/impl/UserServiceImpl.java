@@ -1,17 +1,10 @@
 package kh.edu.istad.rest_api.service.impl;
 
-<<<<<<< Updated upstream
-import kh.edu.istad.rest_api.Mapper.UserMapper;
-import kh.edu.istad.rest_api.dto.CreateUserRequest;
-import kh.edu.istad.rest_api.dto.UserCreateRequest;
-import kh.edu.istad.rest_api.dto.UserResponse;
-=======
 import kh.edu.istad.rest_api.dto.CreateUserRequest;
 import kh.edu.istad.rest_api.dto.UserCreateRequest;
 import kh.edu.istad.rest_api.dto.UserResponse;
 import kh.edu.istad.rest_api.dto.UserUpdateRequest;
 import kh.edu.istad.rest_api.mapper.UserMapper;
->>>>>>> Stashed changes
 import kh.edu.istad.rest_api.model.User;
 import kh.edu.istad.rest_api.repository.UserRepository;
 import kh.edu.istad.rest_api.service.UserService;
@@ -61,22 +54,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse create(UserCreateRequest request) {
-<<<<<<< Updated upstream
-        User user = userMapper.mapUserCreateRequestToUser(request);
-        user.setIsActive(true);
-
-        User saveUser = userRepository.save(user);
-        return userMapper.mapUserToUserResponse(saveUser);
-//        return null;
-    }
-
-
-    @Override
-    public void deleteById(UUID id) {
-        userRepository.deleteById(id);
-=======
-
-
         if(userRepository.checkByUsername(request.username())){
             throw new ResponseStatusException(
                         HttpStatus.CONFLICT, "username is already exist"
@@ -102,7 +79,6 @@ public class UserServiceImpl implements UserService {
 
         User updatedUser = userRepository.save(findUser);
         return userMapper.mapUserToUserResponse(updatedUser);
->>>>>>> Stashed changes
     }
 
     @Override

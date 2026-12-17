@@ -4,12 +4,6 @@ import kh.edu.istad.rest_api.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-<<<<<<< Updated upstream
-import java.util.UUID;
-
-public interface UserRepository extends JpaRepository<User,UUID> {
-
-=======
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -27,5 +21,4 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     WHERE u.username = ?1
     )""", nativeQuery = false)
     Boolean checkByUsername(String username);
->>>>>>> Stashed changes
 }
