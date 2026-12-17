@@ -1,7 +1,9 @@
 package kh.edu.istad.rest_api.model;
 
 import jakarta.persistence.*;
-import lombok.Getter;
+import lombok.
+
+        Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
@@ -15,14 +17,15 @@ import java.util.UUID;
 public class Customer {
     @Id
     private UUID id;
-    @Column(unique = true, length = 12)
+    @Column(length = 11, unique = true, nullable = false)
     private String phoneNumber;
-    @Column(nullable = false,unique = true, length = 60)
+    @Column(length = 40, unique = true, nullable = false)
     private String email;
+    @Column(columnDefinition = "TEXT")
     private String address;
     @Column(nullable = false)
     private Boolean isDeleted;
-
     @OneToOne
-    private User users;
+    private User user;
+
 }

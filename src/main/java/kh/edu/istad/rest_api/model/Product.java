@@ -1,25 +1,22 @@
 package kh.edu.istad.rest_api.model;
 
-
 import jakarta.persistence.*;
-
-import java.math.BigDecimal;
-
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.math.BigDecimal;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "m2_products")
-
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    @Column(nullable = false, length = 100)
+    @Column(length = 100, nullable = false)
     private String name;
     @Column(columnDefinition = "TEXT")
     private String description;
@@ -29,7 +26,8 @@ public class Product {
     private Integer quantity;
     @Column(nullable = false)
     private Boolean isAvailable;
-
     @ManyToOne
-    private Category category; // category_id
+    private Category category;
+
+
 }

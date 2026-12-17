@@ -8,5 +8,7 @@ public class B02M2RestapiApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(B02M2RestapiApplication.class, args);
+
     }
+
 }

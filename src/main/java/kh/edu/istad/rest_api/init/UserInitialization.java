@@ -1,6 +1,5 @@
 package kh.edu.istad.rest_api.init;
 
-
 import jakarta.annotation.PostConstruct;
 import kh.edu.istad.rest_api.model.User;
 import kh.edu.istad.rest_api.repository.UserRepository;
@@ -11,8 +10,6 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Scanner;
 
-
-
 @Component
 @Slf4j
 @RequiredArgsConstructor
@@ -21,10 +18,12 @@ public class UserInitialization {
     private final UserRepository userRepository;
 
     @PostConstruct
-    void init() {
+    void init(){
 
         log.info("User Initializing....");
         log.info("Waiting a bit ....");
+
+
 
         if (userRepository.count() == 0) {
             userRepository.saveAll(List.of(
