@@ -1,10 +1,17 @@
-
 package kh.edu.istad.rest_api.service.impl;
 
+<<<<<<< Updated upstream
 import kh.edu.istad.rest_api.Mapper.UserMapper;
+import kh.edu.istad.rest_api.dto.CreateUserRequest;
+import kh.edu.istad.rest_api.dto.UserCreateRequest;
+import kh.edu.istad.rest_api.dto.UserResponse;
+=======
+import kh.edu.istad.rest_api.dto.CreateUserRequest;
 import kh.edu.istad.rest_api.dto.UserCreateRequest;
 import kh.edu.istad.rest_api.dto.UserResponse;
 import kh.edu.istad.rest_api.dto.UserUpdateRequest;
+import kh.edu.istad.rest_api.mapper.UserMapper;
+>>>>>>> Stashed changes
 import kh.edu.istad.rest_api.model.User;
 import kh.edu.istad.rest_api.repository.UserRepository;
 import kh.edu.istad.rest_api.service.UserService;
@@ -19,7 +26,6 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.UUID;
 
-
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
@@ -29,14 +35,15 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize) {
-        Pageable pageable = PageRequest.of(pageNumber, pageSize);
+        Pageable pageable = PageRequest.of(pageNumber,pageSize);
         return userRepository.findAll(pageable)
                 .map(userMapper::mapUserToUserResponse);
     }
 
-
     @Override
     public List<UserResponse> getAll() {
+
+
         return userRepository.findAll()
                 .stream()
                 .map(userMapper::mapUserToUserResponse)
@@ -45,24 +52,16 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse getById(UUID id) {
-        return userRepository.
-                findById(id)
+        return userRepository.findById(id)
                 .map(userMapper::mapUserToUserResponse)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "User Not Found!"
+                .orElseThrow(()-> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User not found!"
                 ));
     }
 
     @Override
     public UserResponse create(UserCreateRequest request) {
-
-        userRepository.findByUsername(request.username())
-                .ifPresent(user -> {
-                    throw new ResponseStatusException(
-                            HttpStatus.CONFLICT, "Username already exist! Try again Super man"
-                    );
-                });
-
+<<<<<<< Updated upstream
         User user = userMapper.mapUserCreateRequestToUser(request);
         user.setIsActive(true);
 
@@ -74,27 +73,47 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void deleteById(UUID id) {
-//        userRepository.deleteById(id);
-        User deleteUser = userRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "User Not Found!"
-                ));
-        userRepository.delete(deleteUser);
+        userRepository.deleteById(id);
+=======
+
+
+        if(userRepository.checkByUsername(request.username())){
+            throw new ResponseStatusException(
+                        HttpStatus.CONFLICT, "username is already exist"
+                );
+        }
+
+        User user = userMapper.mapUserCreateRequestToUser(request);
+        user.setIsActive(true);
+        User createdUser = userRepository.save(user);
+        return userMapper.mapUserToUserResponse(createdUser);
     }
 
     @Override
     public UserResponse updateById(UUID id, UserUpdateRequest update) {
-        User updateUser = userRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "User Not found by ID"
+
+        User findUser = userRepository.findById(id)
+                .orElseThrow(()-> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User not found with that ID!"
                 ));
-        updateUser.setName(update.name());
-        updateUser.setIsActive(update.isActive());
 
+        findUser.setName(update.name());
+        findUser.setIsActive(update.isActive());
 
-        User updatedUser = userRepository.save(updateUser);
-
+        User updatedUser = userRepository.save(findUser);
         return userMapper.mapUserToUserResponse(updatedUser);
-
+>>>>>>> Stashed changes
     }
+
+    @Override
+    public void deleteById(UUID id) {
+        User findUser =  userRepository.findById(id)
+                .orElseThrow(()-> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User Not Found By ID!"
+                ));
+        userRepository.deleteById(id);
+    }
+
+
+
 }

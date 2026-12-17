@@ -1,4 +1,4 @@
-package kh.edu.istad.rest_api.Mapper;
+package kh.edu.istad.rest_api.mapper;
 
 import kh.edu.istad.rest_api.dto.UserCreateRequest;
 import kh.edu.istad.rest_api.dto.UserResponse;
@@ -10,3 +10,5 @@ public interface UserMapper {
     UserResponse mapUserToUserResponse(User user);
     User mapUserCreateRequestToUser(UserCreateRequest request);
 }
+
+
