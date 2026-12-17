@@ -1,16 +1,12 @@
 package kh.edu.istad.rest_api.controller;
 
-import kh.edu.istad.rest_api.dto.CreateUserRequest;
+
 import kh.edu.istad.rest_api.dto.UserCreateRequest;
 import kh.edu.istad.rest_api.dto.UserResponse;
-import kh.edu.istad.rest_api.model.User;
 import kh.edu.istad.rest_api.dto.UserUpdateRequest;
-import kh.edu.istad.rest_api.model.User;
 import kh.edu.istad.rest_api.service.UserService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -51,6 +47,7 @@ public class UserController {
         return userService.create(request);
     }
 
+
     @PutMapping("/{id}")
     public UserResponse updateUserById(
             @PathVariable UUID id,
@@ -60,6 +57,7 @@ public class UserController {
     }
 
     @ResponseStatus(HttpStatus.NO_CONTENT)
+
 
     @DeleteMapping("/{id}")
     public void deleteUserById(@PathVariable UUID id) {
